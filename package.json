@@ -1,0 +1,49 @@
+{
+  "name": "microfront-nx-federation",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "start:all": "concurrently \"yarn start:shell\" \"yarn start:app1\" \"yarn start:app2\" \"yarn start:app3\"",
+    "start:shell": "nx serve shell",
+    "start:app1": "nx serve mfe-app1",
+    "start:app2": "nx serve mfe-app2",
+    "start:app3": "nx serve mfe-app3",
+    "build:all": "nx run-many --target=build --all",
+    "build:shell": "nx build shell",
+    "build:app1": "nx build mfe-app1",
+    "build:app2": "nx build mfe-app2",
+    "build:app3": "nx build mfe-app3",
+    "lint": "nx run-many --target=lint --all",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,json,css,html}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,json,css,html}\"",
+    "test": "nx run-many --target=test --all"
+  },
+  "devDependencies": {
+    "@nx/react": "22.5.4",
+    "@nx/webpack": "22.5.4",
+    "@nx/js": "22.5.4",
+    "@nx/eslint": "22.5.4",
+    "nx": "22.5.4",
+    "typescript": "^5.8.0",
+    "concurrently": "^8.2.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "@eslint/js": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "prettier": "^3.0.0",
+    "eslint-config-prettier": "^9.0.0"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "yarn": ">=1.22.0"
+  }
+}
