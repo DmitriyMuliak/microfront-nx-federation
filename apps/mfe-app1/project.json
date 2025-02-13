@@ -1,0 +1,57 @@
+{
+  "name": "mfe-app1",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/mfe-app1/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/mfe-app1",
+        "webpackConfig": "apps/mfe-app1/webpack.config.js",
+        "main": "apps/mfe-app1/src/index.ts",
+        "tsConfig": "apps/mfe-app1/tsconfig.app.json",
+        "assets": ["apps/mfe-app1/public"]
+      },
+      "configurations": {
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false
+        },
+        "development": {
+          "mode": "development",
+          "optimization": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/webpack:dev-server",
+      "options": {
+        "buildTarget": "mfe-app1:build:development",
+        "port": 3001,
+        "host": "localhost",
+        "open": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "mfe-app1:build:development"
+        },
+        "production": {
+          "buildTarget": "mfe-app1:build:production"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": ["apps/mfe-app1/**/*.{ts,tsx,js,jsx}"]
+      }
+    }
+  },
+  "tags": ["type:app", "scope:mfe"]
+}
