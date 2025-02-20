@@ -10,35 +10,30 @@ const LoadingFallback: React.FC<{ name: string }> = ({ name }) => (
   <div style={{ padding: '16px', color: '#666' }}>Loading {name}...</div>
 );
 
-const ErrorBoundary: React.FC<{ name: string; children: React.ReactNode }> = ({
-  name,
-  children,
-}) => {
-  const [hasError, setHasError] = React.useState(false);
-
-  // Reset error state when children change
-  React.useEffect(() => {
-    setHasError(false);
-  }, [children]);
-
-  if (hasError) {
-    return (
-      <div style={{ padding: '16px', color: '#c00', background: '#fee' }}>
-        Failed to load {name}. Ensure the remote is running.
-      </div>
-    );
+class ErrorBoundary extends React.Component<
+  { name: string; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { name: string; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
   }
 
-  return (
-    <React.Fragment>
-      {React.Children.map(children, (child) =>
-        React.cloneElement(child as React.ReactElement, {
-          onError: () => setHasError(true),
-        }),
-      )}
-    </React.Fragment>
-  );
-};
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '16px', color: '#c00', background: '#fee' }}>
+          Failed to load {this.props.name}. Ensure the remote is running.
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const App: React.FC = () => {
   return (
