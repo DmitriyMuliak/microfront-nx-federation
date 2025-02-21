@@ -19,7 +19,8 @@
     "lint": "nx run-many --target=lint --all",
     "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,json,css,html}\"",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,json,css,html}\"",
-    "test": "nx run-many --target=test --all"
+    "test": "nx run-many --target=test --all",
+    "typecheck": "tsc --noEmit -p tsconfig.base.json"
   },
   "devDependencies": {
     "@nx/react": "22.5.4",
