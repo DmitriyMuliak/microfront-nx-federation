@@ -10,23 +10,23 @@ This guide covers building, deploying, and managing a production microfrontend a
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     Browser (User)                               │
-│                                                                   │
-│  1. Loads shell (index.html + main bundle)                        │
-│  2. Loads config.js  →  window.__MFE_CONFIG__ = { urls... }      │
-│  3. React.lazy triggers  →  fetches remoteEntry.js per remote     │
-│  4. Fetches component chunks from remote CDN                      │
+│                     Browser (User)                              │
+│                                                                 │
+│  1. Loads shell (index.html + main bundle)                      │
+│  2. Loads config.js  →  window.__MFE_CONFIG__ = { urls... }     │
+│  3. React.lazy triggers  →  fetches remoteEntry.js per remote   │
+│  4. Fetches component chunks from remote CDN                    │
 └─────────────────────────────────────────────────────────────────┘
          │ serves                    │ serves
          ▼                           ▼
-┌────────────────┐       ┌──────────────────────────────────┐
-│  Shell CDN      │       │  Remote CDNs (independent)        │
-│  (S3+CF or CF  │       │                                   │
-│   Pages)        │       │  mfe-app1  mfe-app2  mfe-app3    │
-│                 │       │  /remoteEntry.js (no-cache)       │
-│  index.html     │       │  /src_App.abc123.js (immutable)   │
-│  config.js      │       └──────────────────────────────────┘
-│  main.hash.js   │
+┌────────────────┐        ┌──────────────────────────────────┐
+│  Shell CDN     │        │  Remote CDNs (independent)       │
+│  (S3+CF or CF  │        │                                  │
+│   Pages)       │        │  mfe-app1  mfe-app2  mfe-app3    │
+│                │        │  /remoteEntry.js (no-cache)      │
+│  index.html    │        │  /src_App.abc123.js (immutable)  │
+│  config.js     │        └──────────────────────────────────┘
+│  main.hash.js  │
 └────────────────┘
 ```
 
