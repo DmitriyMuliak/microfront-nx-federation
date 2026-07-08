@@ -16,16 +16,16 @@ This project implements a scalable, independently deployable microfrontend syste
 
 ```
 ┌────────────────────────────────────────────────────────────────┐
-│                    Browser / CDN                                │
-│                                                                  │
-│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────────┐  │
-│  │Shell        │  │MFE App 1     │  │MFE App 2, 3         │  │
-│  │(Host)       │  │(Remote)      │  │(Remotes)            │  │
-│  │Port 3000    │  │Port 3001     │  │Port 3002, 3003      │  │
-│  └─────────────┘  └──────────────┘  └──────────────────────┘  │
-│        ▲                ▲                      ▲                │
-│        │ fetches remoteEntry.js               │                │
-│        └────────────────┴──────────────────────┘                │
+│                    Browser / CDN                               │
+│                                                                │
+│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────────┐   │
+│  │Shell        │  │MFE App 1     │  │MFE App 2, 3          │   │
+│  │(Host)       │  │(Remote)      │  │(Remotes)             │   │
+│  │Port 3000    │  │Port 3001     │  │Port 3002, 3003       │   │
+│  └─────────────┘  └──────────────┘  └──────────────────────┘   │
+│        ▲                ▲                      ▲               │
+│        │ fetches remoteEntry.js                │               │
+│        └────────────────┴──────────────────────┘               │
 └────────────────────────────────────────────────────────────────┘
 
 Each app is independently built and deployed. Shell dynamically
